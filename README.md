@@ -1,5 +1,5 @@
 # Online_Shoppers_Intent
 Python Project
 
-
-this is a test edit to the readme
+data source:
+https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset
