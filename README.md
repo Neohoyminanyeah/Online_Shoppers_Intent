@@ -55,3 +55,12 @@ Both models clearly beat the one-feature rule, so other features add real inform
 - Tune the decision threshold for a specific buisness goal.
 - Tuen hyperparameters with cross-validation instead of a single validation split.
 - Look at which features the model relies on and try a model built only from information available early in a session.
+
+
+#### Reproducing Results
+Clone this repository and install packages. Open Jupyter ('jupyter lab') and run the notebooks top to bottom. The data downloads automatically from the 'ucimlrepo' package, meaning no manual downloaded is needed.
+
+#### Overview of Files in Repository
+- 'Visualization.ipynb': loads the data, builds the feature table, and compares every feature between buyers and non-buyers.
+- 'DATA_CLEANING.ipynb': cleaning, encoding, scaling, the train/val/test split, baselines, models and the final test-set result
+- 'figures/': plots saved by the notebooks.
