@@ -64,3 +64,11 @@ Clone this repository and install packages. Open Jupyter ('jupyter lab') and run
 - 'Visualization.ipynb': loads the data, builds the feature table, and compares every feature between buyers and non-buyers.
 - 'DATA_CLEANING.ipynb': cleaning, encoding, scaling, the train/val/test split, baselines, models and the final test-set result
 - 'figures/': plots saved by the notebooks.
+- 'NOTES.md': running lof of what was done and noticed, as well as some decisions
+- 'requierments.txt': Python packages needed
+
+#### Software Setup
+numpy, pandas, matplotlib, scikit-learn, ucimlrepo and jupyter (exact versions in `requirements.txt`). All install with pip.
+
+## Citations
+- Sakar, C. & Kastro, Y. (2018). Online Shoppers Purchasing Intention Dataset [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5F88Q.
