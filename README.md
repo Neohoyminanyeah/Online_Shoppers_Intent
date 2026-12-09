@@ -14,7 +14,7 @@ There was one CSV table with 17 features and 12,330 rows (each row being one ses
 There were 0 missing values, and 125 exact duplicates. Each duplicate was kept cause all of them are 1 to 2 page visits lasting 0 seconds, which different visitors can produce identically. There were some extreme sessions, but no outliers were removed (they were instead compressed with a log scale since the visits still did happen). log10(1+x) was applied to page counts, durations, and PageValues, which all have long right tails. Only 'Month' and 'VisitorType' were one-hot encoded.
 
 #### Data Visualization
-![ROC curves](figures/roc_validation.png)
+![ROC curves](figures/numeric_hists_log.png)
 
 Compares buyers (red) to non-buyers (blue) with normalized historgrams, so the shapes can be compared despite the class imbalance. 
 
