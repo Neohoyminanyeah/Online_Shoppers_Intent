@@ -11,7 +11,7 @@ This is a binary classification problem, where we want to predict whether someon
 There was one CSV table with 17 features and 12,330 rows (each row being one session). There were no missing values, and 1908 sessions were purchases, 10,422 were not. The output 'Revenue' (True/False) said whether a session ended in a purchase. I did a 60/20/20 stratified split, so that each part kept 15.5% of buyers.
 
 #### Preprocessing
-There were 0 missing values, and 125 exact duplicates. Each duplicate was kept cause all of them are 1 to 2 page visits lasting 0 seconds, which different visitors can produce identically. There were some extreme sessions, but no outliers were removed (they were instead compressed with a log scale since the visits still did happen). log10(1+x) was applied to page counts, durations, and PageValues, which all have long right tails. Only 'Month' and 'VisitorType' were one-hot encoded.
+There were 0 missing values, and 125 exact duplicates. Each duplicate was kept cause all of them are 1 to 2 page visits lasting 0 seconds, which different visitors can produce identically. There were some extreme sessions, but no outliers were removed (they were instead compressed with a log scale since the visits still did happen). log10(1+x) was applied to page counts, durations, and PageValues, which all have long right tails. Month, VisitorType, and the four integer-coded categories were one-hot encoded, after grouping codes seen in <1% of sessions into 'Other' That turned 17 features into 58 columns.
 
 #### Data Visualization
 ![ROC curves](figures/numeric_hists_log.png)
