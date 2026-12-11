@@ -4,7 +4,7 @@
 This repository applies logistic regression and gradient boosting to browser behavior from an online store to predict whether visit results in a purchase using the "UCI Online Shoppers Purchasing Intention dataset" (https://archive.ics.uci.edu/dataset/468/online+shoppers+purchasing+intention+dataset).
 
 ## Overview
-This is a binary classification problem, where we want to predict whether someone shopping online will make a purchase based on what they did during their online session. There are 12,330 sessions to look over, with only 15.5% of sessions becoming a purchase. Because of the imblance, i used ROC AUC as the main metric and also reported how many real buyers each model catches. I cleaned the data, compared two simple baselines, then trained logistic regression and gradient boosted trees, with and without weighting. the best model (gradient boosting with balanced class weights) reached a test ROC AUC of 0.93 (vs 0.84 for a one-feature rule) and caught 80% of buyers. Most of the power comes from that one feature, "PageValues", because without it, AUC drops to 0.76.
+This is a binary classification problem, where we want to predict whether someone shopping online will make a purchase based on what they did during their online session. There are 12,330 sessions to look over, with only 15.5% of sessions becoming a purchase. Because of the imbalance, i used ROC AUC as the main metric and also reported how many real buyers each model catches. I cleaned the data, compared two simple baselines, then trained logistic regression and gradient boosted trees, with and without weighting. the best model (gradient boosting with balanced class weights) reached a test ROC AUC of 0.927 (vs 0.84 for a one-feature rule) and caught 80% of buyers. Most of the power comes from that one feature, "PageValues", because without it, AUC drops to 0.76.
 
 ## Summary of Workdone
 #### Data
@@ -14,7 +14,7 @@ There was one CSV table with 17 features and 12,330 rows (each row being one ses
 There were 0 missing values, and 125 exact duplicates. Each duplicate was kept cause all of them are 1 to 2 page visits lasting 0 seconds, which different visitors can produce identically. There were some extreme sessions, but no outliers were removed (they were instead compressed with a log scale since the visits still did happen). log10(1+x) was applied to page counts, durations, and PageValues, which all have long right tails. Month, VisitorType, and the four integer-coded categories were one-hot encoded, after grouping codes seen in <1% of sessions into 'Other' That turned 17 features into 58 columns.
 
 #### Data Visualization
-![ROC curves](figures/numeric_hists_log.png)
+![Log Histograms](figures/numeric_hists_log.png)
 
 Compares buyers (red) to non-buyers (blue) with normalized historgrams, so the shapes can be compared despite the class imbalance. 
 
@@ -53,7 +53,7 @@ Both models clearly beat the one-feature rule, so other features add real inform
 
 #### Future Work
 - Tune the decision threshold for a specific buisness goal.
-- Tuen hyperparameters with cross-validation instead of a single validation split.
+- Tune hyperparameters with cross-validation instead of a single validation split.
 - Look at which features the model relies on and try a model built only from information available early in a session.
 
 
@@ -61,8 +61,8 @@ Both models clearly beat the one-feature rule, so other features add real inform
 Clone this repository and install packages. Open Jupyter ('jupyter lab') and run the notebooks top to bottom. The data downloads automatically from the 'ucimlrepo' package, meaning no manual downloaded is needed.
 
 #### Overview of Files in Repository
-- 'Visualization.ipynb': loads the data, builds the feature table, and compares every feature between buyers and non-buyers.
-- 'DATA_CLEANING.ipynb': cleaning, encoding, scaling, the train/val/test split, baselines, models and the final test-set result
+- '01_Visualization.ipynb': loads the data, builds the feature table, and compares every feature between buyers and non-buyers.
+- '02_DATA_CLEANING.ipynb': cleaning, encoding, scaling, the train/val/test split, baselines, models and the final test-set result
 - 'figures/': plots saved by the notebooks.
 - 'NOTES.md': running lof of what was done and noticed, as well as some decisions
 - 'requierments.txt': Python packages needed
